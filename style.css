@@ -1,0 +1,363 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================= OVERLAY ================= */
+#opening {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+
+  /* transparan + gelap */
+  background: rgba(0, 0, 0, 0.5);
+
+  /* efek blur background */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.opening-content {
+  color: white;
+  text-align: center;
+}
+
+.opening-content button {
+  padding: 12px 25px;
+  border: none;
+  background: pink;
+  cursor: pointer;
+}
+
+/* ================= MAIN ================= */
+#main {
+  display: none;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* VIDEO */
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  transform: translate(-50%, -50%);
+}
+
+/* GIF (SUDAH FIX VARIABLE) */
+.hero-gif {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background: url('video/awal.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  /* DEFAULT POSISI */
+  --x: 50%;
+  --y: 50%;
+
+  background-position: var(--x) var(--y);
+
+  display: none; /* penting */
+}
+
+/* TEXT */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  top: 40%;
+}
+
+/* SECTION */
+.section {
+  padding: 50px 20px;
+  text-align: center;
+  margin: 0;
+}
+
+.section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* IMAGE */
+img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 10px;
+}
+/* OPTIONAL: responsive mobile */
+@media (max-width: 768px) {
+  .hero-gif {
+    background-size: clamp(320%, 200vw, 1000%) auto; /* perbesar sedikit */
+    --x: 45%;
+    --y: 100%;
+  }
+}
+/* ================= SAVE THE DATE BG GIF ================= */
+.save-date {
+  position: relative;
+  width: 100%;
+
+  /* tinggi fleksibel */
+  min-height: clamp(350px, 70vw, 900px);
+
+  background: url('video/section2.gif');
+  background-size: cover; /* otomatis menyesuaikan */
+  background-repeat: no-repeat;
+  background-position: center center;
+
+  padding: clamp(40px, 8vw, 100px) clamp(15px, 4vw, 40px);
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* tablet */
+@media (max-width: 1024px) {
+  .save-date {
+    min-height: clamp(320px, 80vw, 700px);
+    background-size: cover;
+  }
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .save-date {
+    min-height: 300px;
+    padding: 50px 15px;
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* mobile kecil */
+@media (max-width: 480px) {
+  .save-date {
+    min-height: 250px;
+    padding: 40px 10px;
+  }
+}
+
+/* overlay biar teks jelas */
+.save-date::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  z-index: 1;
+}
+
+/* isi di atas overlay */
+.save-date * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= POSISI TEKS SAVE THE DATE MOBILE ================= */
+@media (max-width: 768px) {
+  .save-date h2,
+  .save-date h3,
+  .save-date .save-title,
+  .save-date .date-text {
+    transform: translateY(-150px);
+  }
+
+  .countdown {
+    margin-top: -20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .save-date h2,
+  .save-date h3,
+  .save-date .save-title,
+  .save-date .date-text {
+    transform: translateY(-60px);
+  }
+
+  .countdown {
+    margin-top: -35px;
+  }
+}
+
+/* ================= COUNTDOWN ================= */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 25px);
+  flex-wrap: wrap;
+
+  margin-top: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+/* MOBILE - naikkan countdown */
+@media (max-width: 768px) {
+  .countdown {
+    margin-top: -150px; /* naik ke atas */
+  }
+}
+/* MOBILE KECIL */
+@media (max-width: 480px) {
+  .countdown {
+    margin-top: -60px; /* lebih naik */
+  }
+}
+/* BULAT */
+.circle {
+  position: relative;
+  width: clamp(65px, 12vw, 100px);
+  height: clamp(65px, 12vw, 100px);
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  animation: float 3s ease-in-out infinite;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* FRAME DEPAN */
+.circle::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.7);
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.4),
+    inset 0 0 10px rgba(255,255,255,0.3);
+  z-index: 1;
+}
+
+/* frame tambahan elegan */
+.circle::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,0.4);
+  z-index: 0;
+}
+
+/* isi tetap di atas */
+.circle span,
+.circle p {
+  position: relative;
+  z-index: 2;
+}
+
+/* angka */
+.circle span {
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: bold;
+  color: white;
+}
+
+/* label */
+.circle p {
+  margin: 0;
+  font-size: clamp(10px, 2vw, 14px);
+  color: white;
+}
+
+/* efek ngambang */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* delay animasi */
+.circle:nth-child(2) { animation-delay: 0.3s; }
+.circle:nth-child(3) { animation-delay: 0.6s; }
+.circle:nth-child(4) { animation-delay: 0.9s; }
+
+/* ================= COUPLE ================= */
+.couple {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.couple img {
+  width: 150px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.7);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ================= GALERI ================= */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+/* ================= MAP ================= */
+iframe {
+  width: 100%;
+  height: 300px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* ================= UCAPAN ================= */
+input, textarea {
+  width: 80%;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 10px 20px;
+  background: #ffb6c1;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+#listUcapan p {
+  background: rgba(255,255,255,0.2);
+  padding: 10px;
+  border-radius: 8px;
+}

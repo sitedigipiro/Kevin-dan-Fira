@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Digital</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="audio/music.mp3" type="audio/mp3">
+</audio>
+
+<!-- OVERLAY (TANPA GAMBAR) -->
+<div id="opening">
+  <div class="opening-content">
+    <h1>Undangan Pernikahan</h1>
+    <h2>Kevin & Risa</h2>
+    <button onclick="bukaUndangan()">Buka Undangan</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- VIDEO (sekali jalan) -->
+    <video id="heroVideo" class="hero-video" autoplay muted playsinline>
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+
+    <!-- GIF (muncul setelah video selesai) -->
+    <div id="heroGif" class="hero-gif"></div>
+
+
+  </section>
+
+  <!-- SECTION -->
+ <section class="section save-date">
+    <video autoplay muted loop playsinline class="bg-section-video">
+    <source src="video/section2.mp4" type="video/mp4">
+  </video>
+
+  <h2>Save The Date</h2>
+
+  <div id="countdown" class="countdown">
+
+    <div class="circle">
+      <span id="days">0</span>
+      <p>Hari</p>
+    </div>
+
+    <div class="circle">
+      <span id="hours">0</span>
+      <p>Jam</p>
+    </div>
+
+    <div class="circle">
+      <span id="minutes">0</span>
+      <p>Menit</p>
+    </div>
+
+    <div class="circle">
+      <span id="seconds">0</span>
+      <p>Detik</p>
+    </div>
+
+  </div>
+</section>
+
+  <section class="section">
+    <h2>Galeri</h2>
+    <img src="img/foto1.jpg">
+    <img src="img/foto2.jpg">
+  </section>
+
+<!-- COUNTDOWN -->
+<section class="section">
+  <h2>Menuju Hari Bahagia</h2>
+  <div id="countdown"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="section">
+  <h2>Mempelai</h2>
+  <div class="couple">
+    <div>
+      <img src="img/foto1.jpg">
+      <h3>Firo</h3>
+    </div>
+    <div>
+      <img src="img/foto2.jpg">
+      <h3>Pasangan</h3>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE STORY -->
+<section class="section">
+  <h2>Love Story</h2>
+  <p>Awal bertemu hingga akhirnya bersama ❤️</p>
+</section>
+
+<!-- GALERI -->
+<section class="section">
+  <h2>Galeri</h2>
+  <div class="gallery">
+    <img src="img/foto1.jpg">
+    <img src="img/foto2.jpg">
+  </div>
+</section>
+
+<!-- AMPLOP -->
+<section class="section">
+  <h2>Amplop Digital</h2>
+  <p>BCA: 123456789 a.n Firo</p>
+</section>
+
+<!-- LOKASI -->
+<section class="section">
+  <h2>Lokasi</h2>
+  <iframe src="https://maps.google.com/maps?q=surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</section>
+
+<!-- UCAPAN -->
+<section class="section">
+  <h2>Ucapan</h2>
+
+  <input id="nama" placeholder="Nama">
+  <textarea id="pesan" placeholder="Ucapan"></textarea>
+  <button onclick="kirimUcapan()">Kirim</button>
+
+  <div id="listUcapan"></div>
+</section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
